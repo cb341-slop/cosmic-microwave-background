@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101318">
+  <meta name="description" content="Look out in every direction from inside the cosmic microwave background mapped by ESA’s Planck mission.">
+  <title>Inside the Planck Sky</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./viewer.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1><img src="./assets/favicon.svg" alt="" width="34" height="34"> Inside the Planck Sky</h1>
+      <nav class="spacecraft-links" aria-label="Planck spacecraft resources">
+        <a href="https://scifleet.esa.int/model/planck/">3D spacecraft ↗</a>
+        <a href="https://doi.org/10.1051/0004-6361/200912983">Spacecraft design paper ↗</a>
+      </nav>
+    </header>
+
+    <section id="instrument" aria-label="Cosmic microwave background viewer">
+      <div class="toolbar">
+        <label>Map
+          <select id="layer">
+            <option value="cmb">CMB temperature</option>
+            <optgroup label="Frequency channels">
+              <option value="30">30 GHz</option>
+              <option value="44">44 GHz</option>
+              <option value="70">70 GHz</option>
+              <option value="100">100 GHz</option>
+              <option value="143">143 GHz</option>
+              <option value="217">217 GHz</option>
+              <option value="353">353 GHz</option>
+            </optgroup>
+          </select>
+        </label>
+        <label>Regions
+          <select id="regions">
+            <option value="">Choose a region</option>
+            <option value="cold">CMB Cold Spot</option>
+            <option value="galactic">Galactic Center</option>
+            <option value="north">North Galactic Pole</option>
+            <option value="south">South Galactic Pole</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="sky-layout">
+        <div class="viewport">
+          <canvas id="sky" aria-label="Interactive view of the microwave sky" aria-describedby="instructions" tabindex="0"></canvas>
+          <div id="crosshair" class="crosshair" aria-hidden="true"></div>
+          <div class="viewport-actions">
+            <button id="cursor-lock" type="button" aria-pressed="false" title="Lock cursor (L)" disabled>Lock cursor</button>
+            <button id="fullscreen" class="fullscreen" type="button" aria-label="Enter full screen" title="Enter full screen">⛶</button>
+          </div>
+          <p id="cursor-status" class="floating cursor-status" role="status" hidden></p>
+          <div id="loading" class="floating message" role="status">Loading Planck’s sky map…</div>
+          <div id="load-error" class="floating message" hidden>
+            <p>The interactive sky could not load.</p>
+            <a href="https://planck.ipac.caltech.edu/image/planck13-002a">View Planck’s full-sky map ↗</a>
+          </div>
+          <div class="floating zoom" aria-label="Zoom and reset">
+            <button id="zoom-out" aria-label="Zoom out" title="Zoom out (−)" type="button">−</button>
+            <button id="zoom-in" aria-label="Zoom in" title="Zoom in (+)" type="button">+</button>
+            <button id="reset" aria-label="Reset view" title="Reset view (R)" type="button">↺</button>
+          </div>
+        </div>
+        <figure class="sky-overview">
+          <h2>Full-sky CMB</h2>
+          <div class="overview-map">
+            <img src="./assets/planck-smica.webp" alt="Planck CMB map in equirectangular Galactic coordinates" width="3000" height="1500">
+            <canvas id="viewport-footprint" aria-hidden="true"></canvas>
+            <span id="viewport-center" aria-hidden="true"></span>
+          </div>
+          <div class="overview-axis" aria-hidden="true"><span>180°</span><span>90°</span><span>0°</span><span>270°</span><span>180°</span></div>
+          <figcaption>Outline shows the viewport. Dot marks its center.</figcaption>
+        </figure>
+      </div>
+
+      <div class="readout">
+        <div class="legend">
+          <strong id="legend-title">CMB temperature</strong>
+          <button id="temperature-units" type="button" aria-pressed="true">Kelvin</button>
+          <div class="temperature-bar" aria-hidden="true"></div>
+          <div class="legend-labels"><span id="scale-low"></span><span id="scale-center"></span><span id="scale-high"></span></div>
+        </div>
+        <p class="coordinates" aria-label="Galactic coordinates and field of view">
+          <span>ℓ <output id="longitude">0.0°</output></span>
+          <span>b <output id="latitude">+0.0°</output></span>
+          <span>FoV <output id="field">100°</output></span>
+        </p>
+      </div>
+
+      <p id="region-description" class="region-description" hidden><span></span> <a href="">Source ↗</a></p>
+      <details class="options">
+        <summary>View options</summary>
+        <div>
+          <label>Map detail
+            <select id="detail">
+              <option value="1024">High</option>
+              <option value="512">Medium</option>
+              <option value="256">Low</option>
+            </select>
+          </label>
+          <label><input id="grid" type="checkbox"> Galactic grid</label>
+          <label><input id="ecliptic" type="checkbox"> Ecliptic plane</label>
+          <label><input id="reticle" type="checkbox" checked> Crosshair</label>
+        </div>
+      </details>
+    </section>
+
+    <footer>
+      <p id="instructions">Drag or use arrow keys to look around. Scroll or pinch to zoom.</p>
+      <div class="footer-links">
+        <a id="map-credit" href="https://irsa.ipac.caltech.edu/data/Planck/release_2/all-sky-maps/cmbpreviews/COM_CMB_IQU-smica-field-Int_2048_R2.01_full/index.html">ESA / Planck Collaboration ↗</a>
+        <a href="https://github.com/cb341-slop/cosmic-microwave-background">GitHub ↗</a>
+        <span>Vibecoding project with GPT-6.2-SOL</span>
+      </div>
+    </footer>
+    <details class="about">
+      <summary>About the map</summary>
+      <p>The cosmic microwave background is light released when the universe was about 370,000 years old. The camera stays at the center of the sky map while you look in different directions. The map uses Galactic coordinates.</p>
+      <p>The display uses Planck’s 2015 SMICA temperature measurements, resampled in Galactic coordinates. Colors clip at ±300 µK around the independently measured mean of 2.72548 ± 0.00057 K. The frequency maps include foreground emission and use a relative signal scale. <a href="https://doi.org/10.1088/0004-637X/707/2/916">CMB mean temperature ↗</a> · <a href="https://creativecommons.org/licenses/by-nc/3.0/igo/">Planck data license ↗</a></p>
+    </details>
+  </main>
+</body>
+</html>
