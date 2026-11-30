@@ -4,6 +4,8 @@ const byId = (id) => document.getElementById(id);
 const canvas = byId('sky');
 const footprintCanvas = byId('viewport-footprint');
 const viewportCenter = byId('viewport-center');
+const overviewTitle = byId('overview-title');
+const overviewImage = byId('overview-image');
 const loading = byId('loading');
 const error = byId('load-error');
 const instrument = byId('instrument');
@@ -217,9 +219,9 @@ void main() {
   float inside = smoothstep(-pixel * 0.5, pixel * 0.5, edge);
   float stroke = 1.0 - smoothstep(pixel * 0.35, pixel * 1.15, abs(edge));
   float halo = 1.0 - smoothstep(pixel * 0.95, pixel * 1.85, abs(edge));
-  vec4 shade = vec4(0.03, 0.06, 0.10, (1.0 - inside) * 0.52);
-  color = mix(mix(shade, vec4(0.03, 0.06, 0.10, 0.95), halo),
-              vec4(0.64, 1.0, 0.91, 1.0), stroke);
+  vec4 shade = vec4(0.0, 0.0, 0.0, (1.0 - inside) * 0.52);
+  color = mix(mix(shade, vec4(0.0, 0.0, 0.0, 0.95), halo),
+              vec4(1.0), stroke);
 }`;
 
 function createFootprintRenderer() {
@@ -590,6 +592,10 @@ function displayLayer(image, channel) {
   skyImage = image;
   activeLayer = channel;
   const isCmb = channel === 'cmb';
+  const mapName = isCmb ? 'CMB' : `${channel} GHz`;
+  overviewTitle.textContent = `Full-sky ${mapName}`;
+  overviewImage.alt = `Planck ${mapName} map in equirectangular Galactic coordinates`;
+  overviewImage.src = image.src;
   updateLegend(channel);
   credit.href = isCmb
     ? 'https://irsa.ipac.caltech.edu/data/Planck/release_2/all-sky-maps/cmbpreviews/COM_CMB_IQU-smica-field-Int_2048_R2.01_full/index.html'

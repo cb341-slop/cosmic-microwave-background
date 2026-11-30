@@ -3,7 +3,6 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101318">
   <meta name="description" content="Look out in every direction from inside the cosmic microwave background mapped by ESA’s Planck mission.">
   <title>Inside the Planck Sky</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
@@ -13,7 +12,7 @@
 <body>
   <main>
     <header>
-      <h1><img src="./assets/favicon.svg" alt="" width="34" height="34"> Inside the Planck Sky</h1>
+      <h1>Inside the Planck Sky</h1>
       <nav class="spacecraft-links" aria-label="Planck spacecraft resources">
         <a href="https://scifleet.esa.int/model/planck/">3D spacecraft ↗</a>
         <a href="https://doi.org/10.1051/0004-6361/200912983">Spacecraft design paper ↗</a>
@@ -55,22 +54,22 @@
             <button id="cursor-lock" type="button" aria-pressed="false" title="Lock cursor (L)" disabled>Lock cursor</button>
             <button id="fullscreen" class="fullscreen" type="button" aria-label="Enter full screen" title="Enter full screen">⛶</button>
           </div>
-          <p id="cursor-status" class="floating cursor-status" role="status" hidden></p>
-          <div id="loading" class="floating message" role="status">Loading Planck’s sky map…</div>
-          <div id="load-error" class="floating message" hidden>
+          <p id="cursor-status" class="cursor-status" role="status" hidden></p>
+          <div id="loading" class="message" role="status">Loading Planck’s sky map…</div>
+          <div id="load-error" class="message" hidden>
             <p>The interactive sky could not load.</p>
             <a href="https://planck.ipac.caltech.edu/image/planck13-002a">View Planck’s full-sky map ↗</a>
           </div>
-          <div class="floating zoom" aria-label="Zoom and reset">
+          <div class="zoom" aria-label="Zoom and reset">
             <button id="zoom-out" aria-label="Zoom out" title="Zoom out (−)" type="button">−</button>
             <button id="zoom-in" aria-label="Zoom in" title="Zoom in (+)" type="button">+</button>
             <button id="reset" aria-label="Reset view" title="Reset view (R)" type="button">↺</button>
           </div>
         </div>
         <figure class="sky-overview">
-          <h2>Full-sky CMB</h2>
+          <h2 id="overview-title">Full-sky CMB</h2>
           <div class="overview-map">
-            <img src="./assets/planck-smica.webp" alt="Planck CMB map in equirectangular Galactic coordinates" width="3000" height="1500">
+            <img id="overview-image" src="./assets/planck-smica.webp" alt="Planck CMB map in equirectangular Galactic coordinates" width="3000" height="1500">
             <canvas id="viewport-footprint" aria-hidden="true"></canvas>
             <span id="viewport-center" aria-hidden="true"></span>
           </div>
